@@ -12,16 +12,19 @@ int main(){
         mpp[arr[i]]++;
     }
 
-    int a[12]={0};
+    int a[12]={0}; int ma = 0;
     //iterate;
     for(auto it : mpp){
-        //cout<<it.first<<" -> "<<it.second<<endl;
+      //  cout<<it.first<<" -> "<<it.second<<endl; // inside map how it store data 
 
-        a[it.second]++;
+      if(it.second > ma) {
+        ma = it.second;
+      }
     }
-    for(int i=0;i<n;i++){
-        cout<<i<<" -> " <<a[i]<<endl;
-    }
+    cout<<" max frequency: "<<ma;
+    // for(int i=0;i<n;i++){
+    //     cout<<i<<" -> " <<a[i]<<endl;
+    // }
 
 
     return 0;

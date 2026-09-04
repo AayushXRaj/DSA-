@@ -93,11 +93,28 @@ void prime2(int n){  // time complexity: o(sqrt(n))
 }
 
 //GCD
-void gcd(int n1, int n2){
-    for(int i=1;i<=n1;i++){
-        
+void gcd(int n1, int n2){   // time complexity for wost case: o(min(n1,n2))
+    for(int i=min(n1,n2);i>0;i--){
+        if(n1 % i ==0 && n2 % i ==0){
+             cout<<i;
+              break;  
+        }
+             
     }
 }
+// Euclidan Algorithm:
+// gcd(a,b) = gcd(a-b, b) where a>b 
+// gcd(a,b) = gcd(a%b, b)  ; freater %smaller -> one of them is 0 
+// Time complexity : o(logPhi(min(a,b)))
+int gcd2(int a, int b){
+    while ( a>0 && b>0){
+        if(a>b) a = a%b;
+        else b = b%a;
+    }
+    if(a==0) return b;
+    return a ;
+}
+
 
 
 int main(){
@@ -105,10 +122,12 @@ int main(){
     cout<<"enter no. of times you wanna run loop : ";
     cin>>n1;
     for(int i=0;i<n1;i++){
-        int n;
+        int n; int n2;
         cout<<"\n enter n: ";
         cin>>n;
-            reverse(n);
+        cout<<"\n enter n2: ";
+        cin>>n2;
+           cout<< gcd2(n,n2);
     }
     return 0;
 }
